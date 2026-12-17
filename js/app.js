@@ -84,6 +84,8 @@ function selectMeeting(id) {
     return;
   }
 
+  if (window.innerWidth <= 880) toggleMenu(false);
+
   if (window.MEETING_CONTENT[id]) {
     renderMeeting(window.MEETING_CONTENT[id]);
     return;
@@ -340,16 +342,47 @@ function createQuiz(container, questions) {
 
   resetBtn.addEventListener("click", () => createQuiz(container, questions));
 }
+/* ---------------------------------------------------------------------- */
+/* მობილურის ბურგერ მენიუ                                                 */
+/* ---------------------------------------------------------------------- */
+
+function toggleMenu(open) {
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebarOverlay");
+  const burger = document.getElementById("burgerBtn");
+  if (!sidebar || !overlay || !burger) return;
+
+  const isOpen = open ?? !sidebar.classList.contains("is-open");
+  sidebar.classList.toggle("is-open", isOpen);
+  overlay.classList.toggle("is-open", isOpen);
+  burger.setAttribute("aria-expanded", String(isOpen));
+  burger.setAttribute("aria-label", isOpen ? "მენიუს დახურვა" : "მენიუს გახსნა");
+}
+
+function initMobileMenu() {
+  const burger = document.getElementById("burgerBtn");
+  const overlay = document.getElementById("sidebarOverlay");
+
+  burger?.addEventListener("click", () => toggleMenu());
+  overlay?.addEventListener("click", () => toggleMenu(false));
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") toggleMenu(false);
+  });
+}
 
 /* ---------------------------------------------------------------------- */
 /* გაშვება                                                                 */
 /* ---------------------------------------------------------------------- */
 
+
 function init() {
   buildSidebar();
+  initMobileMenu(); // <-- დაამატე ეს ხაზი
   const hashId = Number((window.location.hash || "").replace("#m", ""));
   const startId = COURSE_MEETINGS.find((m) => m.id === hashId) ? hashId : 1;
   selectMeeting(startId);
 }
 
-document.addEventListener("DOMContentLoaded", init);
+document.addEventListener("DOMContentLoaded", init);        
+

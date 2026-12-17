@@ -8,7 +8,20 @@
 </head>
 <body>
 
-  <nav class="sidebar" aria-label="შეხვედრების სია">
+  <!-- მობილურის ზედა ზოლი (დესკტოპზე დამალულია) -->
+  <header class="mobile-topbar">
+    <span class="mobile-topbar__title">ვებ-პროგრამირების კურსი</span>
+    <button class="burger-btn" id="burgerBtn" aria-label="მენიუს გახსნა" aria-expanded="false" aria-controls="sidebar">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- მენიუს უკანა ჩრდილი (დაჭერისას ხურავს მენიუს) -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <nav class="sidebar" id="sidebar" aria-label="შეხვედრების სია">
     <div class="sidebar__head">
       <p class="sidebar__kicker">FRONTEND DEVELOPMENT · 40 SESSIONS</p>
       <h1 class="sidebar__title">ვებ-პროგრამირების კურსი</h1>
